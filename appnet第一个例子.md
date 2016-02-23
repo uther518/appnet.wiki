@@ -1,6 +1,6 @@
 如果已经装好了扩展，那就赶快来试试看吧,可能有的同学会问，扩展还没有配进php.ini呐，其实如果你很勤快的话，那就配下吧，如果没配，也可以用dl()函数加载的哦。先看代码吧。
 
-<?php
+`<?php
 dl( "appnet.so");
 
 function onConnect( $server , $fd )
@@ -47,4 +47,5 @@ $server->addEventListener( APPNET_EVENT_FINAL ,   "onFinal");
 
 $server->run();
 ?>
+`
 
