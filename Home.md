@@ -16,10 +16,14 @@ appnet是一个基于linux epoll的多线程的高性能异步网络事件库，
 
 ### appnet的http协议
 
-从http协议来说，appnet_php7扩展类似于一个nginx+php-fpm组合体，它既是一个web服务器，接收来自客户端的请求。也管理着PHP进程的执行。在appnet中，http协议只实现了简单的GET,POST请求，是做为一个辅助协议出现的。可能用来做实时系统的管理后台，GM可以通过http来实时发公告，踢人下线，获取后端服务器业务信息等。
+从http协议来说，appnet_php7扩展类似于一个nginx+php-fpm组合体，它既是一个web服务器，接收来自客户端的请求。也管理着PHP进程的执行。在appnet中，http协议只实现了简单的GET,POST请求，是做为一个辅助协议出现的。如果网站开发建议用nginx+fpm。appnet的http协议使用场景如:
+* 制作游戏服务器管理后台，可以通过php发送http请求给游戏服务器，来控制或获取相关信息。可以实时将玩家踢下线并通知给客户端。
+* 为第三方提供http接口，比如充值回调，一般都是回调http接口。
 
 
+### appnet的tcp协议
 
+也就是大家常说的socket通信，这是appnet的核心，可以接收客户端的字符流和字节流数据，是二进制安全的。可以用来接收来自于C,C++,java,python等任何语言编写的客户端发送来的tcp消息包。
 
 
 
