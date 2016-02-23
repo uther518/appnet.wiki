@@ -1,7 +1,3 @@
-## 使用appnet + php7构建实时通信服务器
-
-## 1. appnet介绍
-
 appnet是一个基于linux epoll的多线程的高性能异步网络事件库，目标是用高性能的PHP版本搭载appnet取代C/lua或C/python模式,快速构建强有力的长连接服务器，以弥补PHP固有的缺陷。appnet可广泛用于聊天系统，游戏服务器，消息通知服务器等实时通信场景。可对网络IO密集性场景或CPU密集性场景配置reactor数量和woker数量的比例，使硬件运行于最佳状态。
 
 
