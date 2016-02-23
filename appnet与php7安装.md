@@ -7,7 +7,15 @@ php7下载地址:http://php.net/downloads.php
 * wget http://cn2.php.net/get/php-7.0.3.tar.gz/from/this/mirror
 * tar zxvf php-7.0.3.tar.gz
 * cd php-7.0.3
-* ./configue --prefix=/usr/local/php7
+* ./configure --prefix=/usr/local/php7
 * make
 * make install
 
+### 2. 安装appnet_php7扩展
+* cd appnet_php7
+* /usr/local/php7/bin/phpize
+* ./configure --with-php-config=/usr/local/php7/bin/php-config
+*  make
+*  make install
+
+就这样喽，如果顺利的话，输出phpinfo()确认下吧。
