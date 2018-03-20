@@ -1,4 +1,4 @@
-<p>如果已经装好了扩展，那就赶快来试试看吧,可能有的同学会问，扩展还没有配进php.ini呐，其实不想偷懒的话，那就配下吧，如果没配，也可以用dl()函数加载的哦。先看代码吧。<br /><br /></p>
+<p>如果已经装好了扩展，那就赶快来试试看吧,可能有的同学会问，扩展还没有配进php.ini呐，如果不想偷懒的话，那就配下吧，如果没配，也可以用dl()函数加载的哦。先看代码吧。<br /><br /></p>
 <div class="cnblogs_code">
 <pre><span style="color: #008080;"> 1</span> &lt;?<span style="color: #000000;">php
 </span><span style="color: #008080;"> 2</span> <span style="color: #0000ff;">function</span> onConnect( <span style="color: #800080;">$server</span> , <span style="color: #800080;">$fd</span><span style="color: #000000;"> )
@@ -65,7 +65,7 @@
 <p>&nbsp; <span style="color: #008080;">dl( "appnet.so"<span style="color: #000000;">);</span></span>加载扩展库appnet.so，如果在php.ini里已经配置extension = appnet.so的话，就不需要这行了。</p>
 <p>2,43行是实例化一个appnetServer类，第一参数表示服务器监听IP，这里是0.0.0.0,表示<span class="m"><em>可以接收</em>所有网络段发来的连接。 比如内网ip是192.168.1.1, 则可以通过telnet 192.168.1.1 3011来访问，也可以通过127.0.0.1 3011来访问。如果将监听IP设为127.0.0.1的话，那么192.168.1.1则无法访问。 第二个参数是服务器要监听的端口。</span></p>
 <p><span class="m">3，44-47行，是设置一些选项的参数。</span></p>
-<pre>APPNET_OPT_WORKER_NUM  表示工作进程的数量，如果设置为N，意味着同时有几个进程在同时处理业务。其数量建议与CPU核数相同既可。如果太大，CPU在进程间切换的消耗会得不偿失。<br />APPNET_OPT_REACTOR_NUM 表示网络IO线程的数量，如果设置为M，意味着同时有M个线程与客户端接收和发送消息，每个线程都运行着一个epoll循环。理论上1G内存单线程可支持10万并发连接。所以这个值不需要开太多。最大不超过CPU核数。<br />APPNET_OPT_MAX_CONNECTION 最大连接数，如果连接数超过这个值，之后的请求都会被服务器拒绝。<br />APPNET_OPT_PROTO_TYPE 表示协议类型，目前分三种协议分别是TCP,HTTP,Websocket,此项属性的值有以下几个:<br /><br />APPNET_PROTO_TCP_ONLY 仅支持TCP协议，是默认的协议类型。如果用不上Http或Websocket协议建议使用默认设置。<br />APPNET_PROTO_HTTP_ONLY 仅支持HTTP协议，如果其它协议发送的消息，将会被抛弃。<br />APPNET_PROTO_WEBSOCKET_ONLY 仅支持websocket协议。<br />APPNET_PROTO_HTTP_MIX   支持TCP与HTTP混合协议<br />APPNET_PROTO_MIX      同时支持三种混合协议   <br /><br /></pre>
+<pre>APPNET_OPT_WORKER_NUM  表示工作进程的数量，如果设置为N，意味着同时有几个进程在同时处理业务。其数量建议与CPU核数相同既可。如果太大，CPU在进程间切换的消耗会得不偿失。<br />APPNET_OPT_REACTOR_NUM 表示网络IO线程的数量，如果设置为M，意味着同时有M个线程与客户端接收和发送消息，每个线程都运行着一个epoll循环。理论上1G内存单线程可支持10万并发连接。所以这个值不需要开太多。最大不超过CPU核数。<br />APPNET_OPT_MAX_CONNECTION 最大连接数，如果连接数超过这个值，之后的请求都会被服务器拒绝。<br />APPNET_OPT_PROTO_TYPE 表示协议类型，目前分三种协议分别是TCP,HTTP,Websocket <br /><br /></pre>
 <p>4,48行 是获取相关服务器信息，可以print_r出来看一下。目前只有上述设置的选项值，未来会增加更多信息。</p>
 <p>5,50-54行是注册socket事件回调函数，addEventListener的第一个参数是事件类型</p>
 <pre>APPNET_EVENT_CONNECT 是有新连接到来事件<br />APPNET_EVENT_RECV  有新的客户端消息到来事件<br />APPNET_EVENT_CLOSE 有客户端主动断开事件<br />APPNET_EVENT_START 服务器启动成功后，当前进程回调事件。如果有N个worker进程，则会被回调N次，因为每个进程都会回调一次。此时可以做一些业务上的全局初始化操作，设置定时器等。<br />APPNET_EVENT_FINAL 关闭worker进程时回调，此时一定要将未保存的数据都保存下来，这是最后的机会。<br /><br />第二个参数是回调函数名称。比如&ldquo;onConnect&rdquo;也就是第2行的onConnect函数，依次类推，<br />需要注意的是，回调函数中的参数 务必要上述示例中一样，参数名可以不一样，但数量一定要匹配。而且这5个回调函数一定要实现，即便函数体为空也要写上。</pre>
