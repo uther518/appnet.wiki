@@ -1,4 +1,4 @@
-<p>如果已经装好了扩展，那就赶快来试试看吧,可能有的同学会问，扩展还没有配进php.ini呐，其实如果你很勤快的话，那就配下吧，如果没配，也可以用dl()函数加载的哦。先看代码吧。<br /><br /></p>
+<p>如果已经装好了扩展，那就赶快来试试看吧,可能有的同学会问，扩展还没有配进php.ini呐，其实不想偷懒的话，那就配下吧，如果没配，也可以用dl()函数加载的哦。先看代码吧。<br /><br /></p>
 <div class="cnblogs_code">
 <pre><span style="color: #008080;"> 1</span> &lt;?<span style="color: #000000;">php
 </span><span style="color: #008080;"> 2</span> <span style="color: #0000ff;">function</span> onConnect( <span style="color: #800080;">$server</span> , <span style="color: #800080;">$fd</span><span style="color: #000000;"> )
