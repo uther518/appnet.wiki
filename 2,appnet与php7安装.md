@@ -11,8 +11,10 @@ php7下载地址:http://php.net/downloads.php
 * make
 * make install
 
-### 2. 安装appnet_php7扩展
-* cd appnet_php7
+### 2. 安装appnet扩展
+如果没有git先安装git命令 apt-get install git
+* git clone https://github.com/lchb369/appnet.git
+* cd appnet
 * /usr/local/php7/bin/phpize
 * ./configure --with-php-config=/usr/local/php7/bin/php-config
 *  make
