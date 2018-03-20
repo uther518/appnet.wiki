@@ -25,7 +25,3 @@ appnet是一个基于linux epoll的多线程的高性能异步网络事件库，
 ### appnet的websocket协议
 
 websocket是专为html5提供的。可以通过javascript与appnet建议实时通信，可用于html5游戏或网站的实时推送系统，也可用来做web聊天系统。是替代ajax等轮循模式的不二之选。
-
-
-> 说明：appnet服务器可以通过设置，选择只接收tcp,http或websocket协议，也可设置为混合模式，在混合模式下，会自动根据不同协议的头进行解析。默认仅支持tcp协议。
-
